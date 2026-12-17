@@ -23,7 +23,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: npm
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -31,34 +30,25 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Verify Android SDK already installed
+      - name: Verify preinstalled Android SDK
         shell: bash
         run: |
           set -e
-          echo "Android SDK: $ANDROID_HOME"
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          test -d "$ANDROID_HOME/platforms/android-34"
+          test -d "$ANDROID_HOME/build-tools/34.0.0"
+          echo "Android SDK components verified."
 
-          test -d "$ANDROID_HOME/platforms/android-34" || {
-            echo "Android API 34 is not preinstalled on this runner."
-            exit 1
-          }
-
-          test -d "$ANDROID_HOME/build-tools/34.0.0" || {
-            echo "Android Build Tools 34.0.0 are not preinstalled."
-            exit 1
-          }
-
-          echo "Required Android SDK components found."
-
-      - name: Fix esbuild dependency
+      - name: Fix Vite and esbuild dependency
         run: npm pkg set devDependencies.esbuild="^0.28.0"
 
-      - name: Install frontend dependencies
+      - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Build Vite application
+      - name: Build web application
         run: npm run build
 
-      - name: Prepare Android offline assets
+      - name: Copy web assets
         run: |
           mkdir -p android/app/src/main/assets
           rm -rf android/app/src/main/assets/*
@@ -69,13 +59,13 @@ jobs:
         with:
           gradle-version: "8.10.2"
 
-      - name: Build Android APK
+      - name: Build APK
         working-directory: android
         run: gradle assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: star-traders-codex-offline-apk
+          name: star-traders-codex-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
