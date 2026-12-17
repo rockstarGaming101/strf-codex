@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.StarTradersCodex" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/codex_obsidian</item>
+        <item name="android:colorBackground">@color/codex_obsidian</item>
+    </style>
+    <color name="codex_obsidian">#13110F</color>
+</resources>

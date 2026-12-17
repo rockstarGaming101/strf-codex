@@ -1,0 +1,6 @@
+{
+  "name": "Star Traders Codex",
+  "description": "Offline wiki, beginner progression roadmap, and tactical visual guide for Star Traders: Frontiers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
