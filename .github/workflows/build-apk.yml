@@ -1,18 +1,20 @@
 name: Build Star Traders Codex APK
 
 on:
-push:
-branches: [main, master]
-workflow_dispatch:
+ push:
+  branches:
+  - main
+  - master
+ workflow_dispatch:
 
 permissions:
-contents: read
+ contents: read
 
 jobs:
-build-apk:
-runs-on: ubuntu-latest
+ build-apk:
+  runs-on: ubuntu-latest
 
-steps:
+  steps:
   - name: Checkout repository
     uses: actions/checkout@v4
 
